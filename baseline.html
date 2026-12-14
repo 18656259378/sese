@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevDocs Hub · 开发者文档中心</title>
+<style>
+/* :root 只是变量插槽：值为无彩占位灰，配色由 beautify 覆写决定（见 beautify/beautify-guide.md）。
+   下面的排版仅为「结构可读」的最低限度基线，agent 美化时应整体重写，不必沿用。 */
+:root {
+  --accent: #8f8f8f; --accent2: #8f8f8f;
+  --bg: #121212; --panel: #1c1c1c; --text: #e9e9e9; --muted: #9b9b9b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", Segoe UI, sans-serif;
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+.hero { padding: 96px 20px 56px; text-align: center; }
+.hero h1 {
+  font-size: clamp(28px, 5vw, 46px); margin: 0 0 18px; line-height: 1.25; color: var(--text);
+}
+.hero-summary {
+  max-width: 720px; margin: 0 auto; font-size: clamp(15px, 2.2vw, 19px);
+  color: var(--text);
+}
+.block-card {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px; padding: 28px 30px; margin: 22px 0;
+}
+.block-card h1, .block-card h2 { margin-top: 4px; color: var(--accent2); }
+.block-card h2 { font-size: 22px; border-left: 4px solid var(--accent); padding-left: 12px; }
+.block-card h3 { font-size: 18px; color: var(--text); }
+.block-card p { color: var(--text); }
+.block-card ul, .block-card ol { padding-left: 22px; }
+.block-card li { margin: 6px 0; }
+a { color: var(--accent2); }
+code {
+  background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px;
+  font-family: SFMono-Regular, Consolas, monospace; font-size: .92em;
+}
+pre {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px; padding: 16px; overflow: auto;
+}
+pre code { background: none; padding: 0; }
+.mermaid {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px; padding: 20px; margin: 16px 0; text-align: center; overflow-x: auto;
+}
+.mermaid svg { max-width: 100%; height: auto; }
+.mermaid-loading {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 14px;
+}
+.mermaid-loading::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.2); border-top-color: var(--accent);
+  animation: mermaidSpin .8s linear infinite;
+}
+@keyframes mermaidSpin { to { transform: rotate(360deg); } }
+blockquote {
+  margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--accent);
+  background: rgba(255,255,255,.04); border-radius: 0 10px 10px 0; color: var(--muted);
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+th { color: var(--accent2); font-weight: 600; }
+figure { margin: 14px 0; }
+figure img { width: 100%; border-radius: 12px; }
+figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 8px; }
+img { max-width: 100%; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 40px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .mermaid-loading::before { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>DevDocs Hub · 开发者文档中心</h1>
+  <p class="hero-summary">一个面向工程师的纯前端文档索引站。所有内容在生成时固化到本地 HTML 中，不需要后端、不连接数据库、不收录任何成人内容或盗版下载链接。界面采用深色工具型风格：左侧分类抽屉、右侧自适应卡片流、顶部即时搜索、多维排序与触底无限加载。</p>
+</header>
+<main class="wrap">
+<section class="reveal block-card">
+<h2>站点定位</h2>
+<p>一个面向工程师的纯前端文档索引站。所有内容在生成时固化到本地 HTML 中，不需要后端、不连接数据库、不收录任何成人内容或盗版下载链接。界面采用深色工具型风格：左侧分类抽屉、右侧自适应卡片流、顶部即时搜索、多维排序与触底无限加载。</p>
+</section>
+<section class="reveal block-card">
+<h2>内容结构</h2>
+<ul><li>快速开始：4 篇，覆盖环境准备、项目初始化、第一次构建、本地预览。</li><li>使用指南：5 篇，覆盖配置管理、路由约定、组件复用、日志与调试、发布流程。</li><li>API 参考：4 篇，覆盖认证、请求规范、错误码、限流与配额。</li><li>最佳实践：3 篇，覆盖代码评审、性能优化、安全基线。</li><li>常见问题：3 篇，覆盖构建失败、页面空白、部署后资源 404。</li></ul>
+</section>
+<section class="reveal block-card">
+<h2>文档清单</h2>
+<div class="table-wrap"><table><thead><tr><th>标题</th><th>分类</th><th>一句话摘要</th></tr></thead><tbody><tr><td>5 分钟环境准备</td><td>快速开始</td><td>安装运行时、编辑器与版本管理，完成基础校验。</td></tr><tr><td>项目初始化</td><td>快速开始</td><td>从模板创建仓库，理清目录结构与入口文件。</td></tr><tr><td>第一次本地构建</td><td>快速开始</td><td>安装依赖、执行构建命令并理解产物目录。</td></tr><tr><td>本地预览与热更新</td><td>快速开始</td><td>启动开发服务器，修改源码即时查看效果。</td></tr><tr><td>配置管理约定</td><td>使用指南</td><td>区分环境变量、构建期配置与运行时配置。</td></tr><tr><td>路由与页面组织</td><td>使用指南</td><td>约定页面文件路径与导航生成规则。</td></tr><tr><td>组件复用模式</td><td>使用指南</td><td>抽取可复用 UI 单元，控制样式作用范围。</td></tr><tr><td>日志与调试</td><td>使用指南</td><td>分级日志、浏览器面板与问题定位顺序。</td></tr><tr><td>发布与回滚</td><td>使用指南</td><td>版本化产物、灰度发布与快速回滚步骤。</td></tr><tr><td>认证与令牌</td><td>API 参考</td><td>令牌获取、刷新与最小权限原则。</td></tr><tr><td>请求与响应规范</td><td>API 参考</td><td>统一请求头、分页参数与响应包裹结构。</td></tr><tr><td>错误码速查</td><td>API 参考</td><td>常见状态码、业务码与对应处理建议。</td></tr><tr><td>限流与配额</td><td>API 参考</td><td>窗口计数、退避策略与配额提升方式。</td></tr><tr><td>代码评审清单</td><td>最佳实践</td><td>提交前自检项与评审关注点。</td></tr><tr><td>前端性能优化</td><td>最佳实践</td><td>资源体积、渲染路径与交互响应优化。</td></tr><tr><td>安全基线</td><td>最佳实践</td><td>依赖审计、输入校验与敏感信息处理。</td></tr><tr><td>构建失败怎么办</td><td>常见问题</td><td>依赖版本、缓存污染与环境差异排查。</td></tr><tr><td>页面空白排查</td><td>常见问题</td><td>脚本报错、资源路径与控制台线索。</td></tr><tr><td>部署后资源 404</td><td>常见问题</td><td>基础路径、相对路径与 CDN 缓存排查。</td></tr></tbody></table></div>
+</section>
+<section class="reveal block-card">
+<h2>交互能力</h2>
+<ul><li>分类抽屉实时显示每类文档数量，点击可过滤。</li><li>搜索支持标题、摘要、标签、分类与拼音，多个关键词按“且”匹配。</li><li>排序支持评分、更新时间、入库时间、篇幅、标题与随机。</li><li>首次展示 9 条，滚动到底部自动加载下一批，共 19 条。</li><li>点击卡片打开阅读面板，可复制文档链接并用 Esc 关闭。</li></ul>
+</section>
+<footer>由 WorkBuddy 资料库生成</footer>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('.mermaid') || window.__mermaidLoaded) return;
+  window.__mermaidLoaded = true;
+  function fallback() {
+    document.querySelectorAll('.mermaid').forEach(function (el) {
+      if (el.getAttribute('data-mermaid-done')) return;
+      var pre = document.createElement('pre'), code = document.createElement('code');
+      code.textContent = el.getAttribute('data-mermaid-src') || el.textContent;
+      pre.appendChild(code); el.replaceWith(pre);
+    });
+  }
+  window.__mermaidFallback = fallback;
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.textContent =
+    'import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function(mod){'
+    +   'var mermaid = mod.default;'
+    +   'var cs = getComputedStyle(document.documentElement);'
+    +   'function v(n,d){return (cs.getPropertyValue(n).trim()||d);}'
+    +   'mermaid.initialize({startOnLoad:false,theme:"base",themeVariables:{'
+    +     'primaryColor:v("--panel","#1c1c1c"),primaryBorderColor:v("--accent","#8f8f8f"),'
+    +     'primaryTextColor:v("--text","#e9e9e9"),secondaryColor:v("--accent2","#8f8f8f"),'
+    +     'tertiaryColor:v("--bg","#121212"),lineColor:v("--accent2","#8f8f8f"),'
+    +     'textColor:v("--text","#e9e9e9"),mainBkg:v("--panel","#1c1c1c"),'
+    +     'nodeBorder:v("--accent","#8f8f8f"),clusterBkg:v("--bg","#121212"),'
+    +     'clusterBorder:v("--accent","#8f8f8f"),edgeLabelBackground:v("--panel","#1c1c1c"),'
+    +     'fontFamily:"-apple-system, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif"}});'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.textContent=el.getAttribute("data-mermaid-src")||el.textContent;});'
+    +   'return mermaid.run({querySelector:".mermaid"});'
+    + '}).then(function(){'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.setAttribute("data-mermaid-done","1");});'
+    + '}).catch(function(){window.__mermaidFallback&&window.__mermaidFallback();});';
+  document.body.appendChild(s);
+  setTimeout(fallback, 8000);  // CDN 长时间无响应也退回代码块
+})();
+</script>
+</body>
+</html>
