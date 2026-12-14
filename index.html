@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevDocs Hub · 开发者文档中心</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.3.1/500.css">
+<style>
+:root{
+  --accent:#dd4b86; --accent-2:#f08bb5; --accent-deep:#a83160;
+  --bg:#0c0c0e; --panel:#141418; --panel-2:#18181d; --panel-3:#1e1e24;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --text:#f6f6f8; --body:rgba(255,255,255,.85); --muted:rgba(255,255,255,.54); --faint:rgba(255,255,255,.36);
+  --radius:14px; --shadow:0 12px 36px rgba(0,0,0,.42);
+  --font-head:"Outfit","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--body);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;}
+button,input,select{font:inherit;}
+button{cursor:pointer;}
+a{color:var(--accent-2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::selection{background:rgba(221,75,134,.35);color:#fff;}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--panel);border-right:1px solid var(--line);
+  padding:32px 16px 24px;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:8px;padding:0 8px 32px;}
+.brand-mark{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:var(--font-head);font-weight:700;font-size:16px;
+}
+.brand-name{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);letter-spacing:-.01em;}
+.brand-sub{font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;}
+.side-label{font-size:11px;color:var(--faint);letter-spacing:.12em;padding:0 8px 8px;text-transform:uppercase;}
+.cat-list{display:flex;flex-direction:column;gap:4px;}
+.cat-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--muted);text-align:left;transition:background .2s,color .2s,border-color .2s;
+}
+.cat-btn:hover{background:var(--panel-2);color:var(--text);}
+.cat-btn.active{background:var(--panel-3);border-color:rgba(221,75,134,.35);color:var(--text);}
+.cat-name{font-size:14px;}
+.cat-count{
+  font-family:var(--font-mono);font-size:11px;color:var(--faint);
+  background:rgba(255,255,255,.05);border-radius:6px;padding:2px 8px;
+}
+.cat-btn.active .cat-count{color:var(--accent-2);background:rgba(221,75,134,.12);}
+.side-note{margin-top:32px;padding:16px 12px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;line-height:1.6;}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25;}
+.backdrop.show{display:block;}
+
+/* ---------- main ---------- */
+.main{min-width:0;padding-bottom:64px;}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;
+  min-height:72px;padding:8px 32px;
+  background:rgba(12,12,14,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.menu-btn{
+  display:none;width:44px;height:44px;flex:none;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);
+}
+.menu-btn:hover{border-color:var(--accent);}
+.search-wrap{position:relative;flex:1;min-width:0;max-width:560px;}
+.search-wrap::before{
+  content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-8px;
+  border:2px solid var(--faint);border-radius:50%;
+}
+.search-wrap::after{
+  content:"";position:absolute;left:26px;top:50%;width:7px;height:2px;margin-top:1px;
+  background:var(--faint);transform:rotate(45deg);transform-origin:left center;
+}
+.search{
+  width:100%;height:44px;padding:0 16px 0 40px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  color:var(--text);outline:none;transition:border-color .2s,background .2s;
+}
+.search::placeholder{color:var(--faint);}
+.search:focus{border-color:rgba(221,75,134,.55);background:var(--panel-2);}
+.sort-select{
+  height:44px;min-width:132px;padding:0 12px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--body);outline:none;
+}
+.sort-select:focus{border-color:rgba(221,75,134,.55);}
+.top-spacer{flex:1;}
+.top-hint{font-size:12px;color:var(--faint);white-space:nowrap;}
+
+.content{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:48px;align-items:end;padding:64px 0 48px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent-2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);}
+.hero h1{
+  margin:16px 0 16px;font-family:var(--font-head);font-weight:700;
+  font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.03em;
+}
+.hero h1 .grad{
+  background:linear-gradient(120deg,#f5f5f7 10%,var(--accent-2) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{margin:0;max-width:60ch;color:var(--body);font-size:15px;line-height:1.75;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+}
+.stat-num{font-family:var(--font-mono);font-size:clamp(24px,4vw,34px);font-weight:500;color:var(--accent-2);font-variant-numeric:tabular-nums;}
+.stat-label{margin-top:8px;font-size:12px;color:var(--muted);}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding-top:8px;}
+.toolbar-title{font-family:var(--font-head);font-size:20px;font-weight:600;letter-spacing:-.01em;}
+.result-count{font-size:13px;color:var(--muted);}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;
+  border:1px solid rgba(221,75,134,.35);border-radius:999px;
+  background:rgba(221,75,134,.08);color:var(--accent-2);font-size:12px;
+}
+.chip button{
+  border:0;background:transparent;color:var(--accent-2);cursor:pointer;
+  font-size:16px;line-height:1;padding:0 4px;min-width:24px;min-height:24px;
+}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.doc-card{
+  display:flex;flex-direction:column;min-height:208px;padding:24px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(0,0,0,.32);
+  cursor:pointer;transition:transform .25s cubic-bezier(.2,0,0,1),border-color .25s,box-shadow .25s;
+  outline:none;
+}
+.doc-card:hover,.doc-card:focus-visible{
+  transform:translateY(-3px);border-color:rgba(221,75,134,.42);
+  box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.card-cat{font-size:11px;letter-spacing:.08em;color:var(--accent-2);}
+.card-rate{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.card-title{margin:16px 0 8px;font-family:var(--font-head);font-size:19px;font-weight:600;line-height:1.3;color:var(--text);letter-spacing:-.01em;}
+.card-summary{margin:0;color:var(--muted);font-size:13px;line-height:1.65;}
+.card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.tag{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:2px 8px;}
+.card-foot{display:flex;justify-content:space-between;gap:16px;margin-top:auto;padding-top:24px;font-size:11px;color:var(--faint);}
+.empty{
+  grid-column:1/-1;padding:64px 24px;text-align:center;color:var(--muted);
+  background:var(--panel);border:1px dashed var(--line-strong);border-radius:var(--radius);
+}
+.sentinel{display:flex;align-items:center;justify-content:center;gap:16px;min-height:96px;color:var(--faint);font-size:12px;}
+.more-btn{
+  min-height:44px;padding:0 24px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--panel-2);color:var(--body);
+}
+.more-btn:hover{border-color:var(--accent);color:var(--text);}
+
+/* ---------- reader ---------- */
+.overlay{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);padding:24px;overflow-y:auto;}
+.overlay.show{display:flex;align-items:flex-start;justify-content:center;}
+.reader{
+  width:100%;max-width:760px;margin:auto;background:var(--panel);
+  border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.7);
+  padding:32px;
+}
+.reader-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;}
+.reader-cat{font-size:11px;letter-spacing:.1em;color:var(--accent-2);}
+.reader h2{margin:8px 0 0;font-family:var(--font-head);font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--text);}
+.close-btn{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--text);font-size:20px;line-height:1;}
+.close-btn:hover{border-color:var(--accent);}
+.reader-meta{margin:16px 0 0;font-size:12px;color:var(--faint);}
+.reader-body{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);}
+.reader-p{margin:0 0 16px;color:var(--body);font-size:15px;line-height:1.85;}
+.reader-foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);}
+.primary-btn{
+  min-height:44px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-size:13px;font-weight:600;
+}
+.primary-btn:hover{filter:brightness(1.08);}
+.primary-btn:active{transform:scale(.98);}
+.ghost-hint{font-size:12px;color:var(--faint);}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);
+  padding:12px 24px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--panel-3);color:var(--text);font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.site-footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);}
+
+img{max-width:100%;height:auto;}
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:32px;}
+  .hero-stats{max-width:520px;}
+  .content{padding:0 24px;}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:min(280px,84vw);height:100vh;transform:translateX(-100%);transition:transform .25s;z-index:40;}
+  .sidebar.open{transform:translateX(0);}
+  .menu-btn{display:flex;}
+  .topbar{padding:8px 24px;}
+  .top-hint{display:none;}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr;gap:16px;}
+  .content{padding:0 16px;}
+  .topbar{padding:8px 16px;gap:8px;}
+  .sort-select{min-width:112px;font-size:12px;}
+  .hero{padding:48px 0 32px;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .stat{padding:16px;}
+  .reader{padding:24px;}
+  .card-foot{padding-top:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none!important;animation:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div>
+        <div style="font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--text);">DevDocs Hub</div>
+        <div class="brand-sub">Developer Knowledge Base</div>
+      </div>
+    </div>
+    <div class="side-label">文档分类</div>
+    <nav class="cat-list" id="catList" aria-label="文档分类"></nav>
+    <div class="side-note">纯前端静态文档站 · 内容在生成时固化 · 无后端、无外部数据源、无下载链接。</div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开分类">☰</button>
+      <div class="search-wrap">
+        <input class="search" id="search" type="search" placeholder="搜索标题、标签、分类或拼音…" autocomplete="off" aria-label="搜索文档">
+      </div>
+      <select class="sort-select" id="sort" aria-label="排序方式">
+        <option value="updated">最近更新</option>
+        <option value="rating">评分优先</option>
+        <option value="added">最新入库</option>
+        <option value="pages">篇幅优先</option>
+        <option value="title">标题顺序</option>
+        <option value="random">随机浏览</option>
+      </select>
+      <div class="top-spacer"></div>
+      <div class="top-hint">按 / 聚焦搜索 · Esc 关闭阅读</div>
+    </div>
+
+    <div class="content">
+      <section class="hero doc-hero">
+        <div>
+          <span class="eyebrow">Static Documentation</span>
+          <h1>工程师的<br><span class="grad">文档索引中心</span></h1>
+          <p>把散落的项目约定整理成可检索、可排序、可离线打开的静态知识库。所有文档在生成时固化到本页，打开即可使用。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num" id="statDocs">0</div><div class="stat-label">篇文档</div></div>
+          <div class="stat"><div class="stat-num" id="statCats">0</div><div class="stat-label">个分类</div></div>
+          <div class="stat"><div class="stat-num" id="statPages">0</div><div class="stat-label">累计页数</div></div>
+          <div class="stat"><div class="stat-num" id="statUpdated">—</div><div class="stat-label">最近更新</div></div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="筛选结果">
+        <div class="toolbar-title" id="viewTitle">全部文档</div>
+        <div class="result-count" id="resultCount"></div>
+        <div class="chip" id="filterChip" style="display:none;">筛选：<span id="chipText"></span><button type="button" id="clearChip" aria-label="清除筛选">×</button></div>
+      </section>
+
+      <section class="grid" id="grid" aria-label="文档列表"></section>
+      <div class="sentinel" id="sentinel"><span id="sentinelText">向下滚动加载更多</span><button class="more-btn" id="moreBtn" type="button">加载更多</button></div>
+
+      <footer class="site-footer">DevDocs Hub · 单文件静态页面 · 内容固化，不含外部数据请求与下载链接。</footer>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="文档阅读">
+  <article class="reader">
+    <div class="reader-head">
+      <div>
+        <div class="reader-cat" id="readerCat"></div>
+        <h2 id="readerTitle"></h2>
+      </div>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="reader-meta" id="readerMeta"></div>
+    <div class="reader-body" id="readerBody"></div>
+    <div class="reader-foot">
+      <button class="primary-btn" id="copyBtn" type="button">复制文档链接</button>
+      <span class="ghost-hint">链接包含文档定位标记，打开本页可直接跳到该篇。</span>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var DOCS = [
+    {id:'d01',title:'5 分钟环境准备',cat:'快速开始',summary:'安装运行时、编辑器与版本管理，完成基础校验。',tags:['环境','入门'],rating:4.8,updated:'2026-12-10',added:'2026-11-28',pages:4,readMin:5,pinyin:'5 fenzhong huanjing zhunbei wfzhjzb',body:['先确认本机已安装受支持的运行时与包管理器，再用版本命令核对主次版本号。团队项目建议通过版本管理文件锁定版本，避免成员之间出现环境差异。','编辑器只需安装语法高亮与格式化插件。最后运行一次空项目校验命令，能正常输出结果即表示基础环境就绪。']},
+    {id:'d02',title:'项目初始化',cat:'快速开始',summary:'从模板创建仓库，理清目录结构与入口文件。',tags:['脚手架','仓库'],rating:4.6,updated:'2026-12-08',added:'2026-11-27',pages:6,readMin:7,pinyin:'xiangmu chushihua xmcs',body:['使用团队模板创建仓库后，先阅读入口文件与构建配置，确认源码目录、产物目录和静态资源目录的职责边界。','把与业务无关的本地配置加入忽略列表，再提交一次初始版本。这样后续协作者拉取仓库时不会带入个人机器上的临时文件。']},
+    {id:'d03',title:'第一次本地构建',cat:'快速开始',summary:'安装依赖、执行构建命令并理解产物目录。',tags:['构建','依赖'],rating:4.5,updated:'2026-12-06',added:'2026-11-26',pages:5,readMin:6,pinyin:'diyici bendengoujian dycbg',body:['安装依赖时优先使用锁文件，确保每次得到的依赖树一致。构建完成后查看产物目录，确认入口页面和资源路径都符合预期。','若构建过程出现警告，先记录完整输出再逐条处理。不要在没有定位原因前随意删除锁文件或清空缓存。']},
+    {id:'d04',title:'本地预览与热更新',cat:'快速开始',summary:'启动开发服务器，修改源码即时查看效果。',tags:['预览','效率'],rating:4.4,updated:'2026-12-02',added:'2026-11-25',pages:3,readMin:4,pinyin:'bendi yulan yu regengxin bdylyrg',body:['开发服务器会把源码变更即时反映到浏览器中。启动时留意终端输出的访问地址与端口，端口被占用时按提示更换即可。','热更新失效时先刷新页面，再检查是否有脚本语法错误。控制台的第一条报错通常比后续连锁报错更有价值。']},
+    {id:'d05',title:'配置管理约定',cat:'使用指南',summary:'区分环境变量、构建期配置与运行时配置。',tags:['配置','规范'],rating:4.7,updated:'2026-12-11',added:'2026-11-29',pages:8,readMin:9,pinyin:'peizhi guanli yueding pgglyd',body:['把配置按生效时机分为三类：构建期写入的资源前缀、部署时注入的环境变量、运行时由页面或接口决定的参数。三类配置不要混在同一个文件里。','敏感值只通过部署平台注入，不写入仓库。示例文件保留占位符并注明用途，让新成员知道需要补齐哪些项。']},
+    {id:'d06',title:'路由与页面组织',cat:'使用指南',summary:'约定页面文件路径与导航生成规则。',tags:['路由','结构'],rating:4.3,updated:'2026-12-09',added:'2026-11-24',pages:7,readMin:8,pinyin:'luyu yu yemian zuzhi lyyy mz',body:['页面文件路径直接映射到访问路径，可以减少额外配置。索引文件代表目录首页，嵌套目录用于分组，避免在路径里混入版本号。','导航建议由文件结构自动生成，人工维护的导航只用于外部链接或特殊入口，这样新增页面时不会漏改菜单。']},
+    {id:'d07',title:'组件复用模式',cat:'使用指南',summary:'抽取可复用 UI 单元，控制样式作用范围。',tags:['组件','样式'],rating:4.6,updated:'2026-12-05',added:'2026-11-23',pages:9,readMin:10,pinyin:'zujian fuyong moshi zjfyms',body:['当一个界面片段在三个以上位置出现时，再考虑抽成组件。过早抽象会让组件参数膨胀，反而增加理解成本。','组件样式优先使用局部作用范围，全局样式只保留设计变量和基础重置。对外暴露的属性保持稳定，内部实现可以自由替换。']},
+    {id:'d08',title:'日志与调试',cat:'使用指南',summary:'分级日志、浏览器面板与问题定位顺序。',tags:['日志','排错'],rating:4.2,updated:'2026-12-01',added:'2026-11-22',pages:6,readMin:7,pinyin:'rizhi yu tiaoshi rzy ts',body:['日志按调试、信息、警告、错误四级输出，生产环境默认隐藏调试级别。每条日志带上模块名，便于在大量输出中快速筛选。','定位问题按固定顺序：先读第一条错误，再看网络请求状态，最后检查渲染结果。跳过前两步直接改代码，往往会把问题藏得更深。']},
+    {id:'d09',title:'发布与回滚',cat:'使用指南',summary:'版本化产物、灰度发布与快速回滚步骤。',tags:['发布','运维'],rating:4.5,updated:'2026-11-30',added:'2026-11-21',pages:10,readMin:11,pinyin:'fabu yu huigun fbyhg',body:['每次发布保存一份带版本号的产物，发布记录写清变更摘要与操作人员。灰度阶段先放少量流量，观察错误率与响应时间。','回滚就是把流量切回上一个已知可用的产物。团队应定期演练这条路径，确保紧急情况下不需要临时查文档。']},
+    {id:'d10',title:'认证与令牌',cat:'API 参考',summary:'令牌获取、刷新与最小权限原则。',tags:['认证','安全'],rating:4.7,updated:'2026-12-12',added:'2026-11-20',pages:8,readMin:9,pinyin:'renzheng yu lingpai rzy lp',body:['客户端通过授权端点换取访问令牌，令牌按作用域授权限。只申请当前任务真正需要的权限，避免一个令牌拥有全局写入能力。','令牌过期前用刷新令牌续期，刷新令牌单独存放且不可随请求日志输出。用户退出时必须同时撤销本地令牌与服务端会话。']},
+    {id:'d11',title:'请求与响应规范',cat:'API 参考',summary:'统一请求头、分页参数与响应包裹结构。',tags:['接口','约定'],rating:4.4,updated:'2026-12-07',added:'2026-11-19',pages:7,readMin:8,pinyin:'qingqiu yu xiangying guifan qqyxygf',body:['所有请求携带内容类型与追踪标识，分页统一使用游标与每页条数。列表接口返回数据、游标与总数三个字段，调用方不需要猜测结构。','错误响应保持同一包裹格式，包含业务码与可读信息。新增字段只能向后兼容，删除字段需要先经过一个弃用周期。']},
+    {id:'d12',title:'错误码速查',cat:'API 参考',summary:'常见状态码、业务码与对应处理建议。',tags:['错误码','排错'],rating:4.1,updated:'2026-12-04',added:'2026-11-18',pages:5,readMin:6,pinyin:'cuowuma sucha cwmsc',body:['四零一表示身份未通过，应引导重新登录；四零三表示权限不足，不要重试同一请求。四二九代表触发限流，按响应中的等待时间退避。','五开头的错误由服务端负责，客户端只做有限次重试并记录追踪标识。业务码在每个接口文档中单独列出，避免跨接口复用同一数字表达不同含义。']},
+    {id:'d13',title:'限流与配额',cat:'API 参考',summary:'窗口计数、退避策略与配额提升方式。',tags:['限流','稳定性'],rating:4.3,updated:'2026-11-29',added:'2026-11-17',pages:6,readMin:7,pinyin:'xianliu yu peie xly pe',body:['接口按时间窗口统计调用次数，响应头会返回剩余额度与重置时间。客户端在接近上限时主动降低频率，比等到被拒绝后再处理更平稳。','触发限流后使用指数退避并加入随机抖动，避免大量客户端同时恢复造成二次冲击。长期需要更高配额时提交用途说明申请调整。']},
+    {id:'d14',title:'代码评审清单',cat:'最佳实践',summary:'提交前自检项与评审关注点。',tags:['评审','质量'],rating:4.8,updated:'2026-12-13',added:'2026-11-16',pages:6,readMin:7,pinyin:'daima pingyi qingdan dmpyqd',body:['提交前自查三件事：变更是否只做一件事、是否有对应验证、是否留下足够清晰的说明。缩小提交体积能让评审更快也更准确。','评审时先看行为是否正确，再看可读性与边界处理。风格问题交给格式化工具，不要占用人工评审的注意力。']},
+    {id:'d15',title:'前端性能优化',cat:'最佳实践',summary:'资源体积、渲染路径与交互响应优化。',tags:['性能','前端'],rating:4.6,updated:'2026-12-03',added:'2026-11-15',pages:12,readMin:13,pinyin:'qianduan xingneng youhua qdxnyh',body:['先测量再优化。用性能面板找出耗时最长的资源与脚本，优先处理首屏路径上的阻塞项，而不是凭直觉调整细节。','图片按显示尺寸提供合适分辨率，长列表采用分批渲染。交互反馈控制在百毫秒内，耗时操作给出明确进度提示。']},
+    {id:'d16',title:'安全基线',cat:'最佳实践',summary:'依赖审计、输入校验与敏感信息处理。',tags:['安全','审计'],rating:4.9,updated:'2026-12-14',added:'2026-11-14',pages:11,readMin:12,pinyin:'anquan jixian aqjx',body:['定期审计依赖树，及时升级有已知问题的版本。所有外部输入都视为不可信，在进入业务逻辑前完成类型与长度校验。','敏感信息不写入日志、不进入前端产物、不出现在示例数据里。权限判断放在服务端，前端隐藏按钮只是体验优化而非安全边界。']},
+    {id:'d17',title:'构建失败怎么办',cat:'常见问题',summary:'依赖版本、缓存污染与环境差异排查。',tags:['构建','FAQ'],rating:4.0,updated:'2026-11-27',added:'2026-11-13',pages:4,readMin:5,pinyin:'goujian shibai zenmeban gj sb zmb',body:['先看错误信息指向的是依赖安装还是编译阶段。依赖问题核对锁文件与运行时版本，编译问题定位到具体文件与行号。','清理缓存只作为第二步手段，操作前记录当前状态。若本地正常而流水线失败，重点比对环境变量与运行时版本差异。']},
+    {id:'d18',title:'页面空白排查',cat:'常见问题',summary:'脚本报错、资源路径与控制台线索。',tags:['排错','FAQ'],rating:4.2,updated:'2026-11-26',added:'2026-11-12',pages:4,readMin:5,pinyin:'yemian kongbai paicha ym kb pc',body:['页面全白通常意味着脚本在渲染前中断。打开控制台读取第一条异常，优先处理语法错误与未定义的变量。','若异常来自资源加载失败，检查相对路径与基础路径配置。确认网络面板中资源返回状态，而不是只看页面截图猜测。']},
+    {id:'d19',title:'部署后资源 404',cat:'常见问题',summary:'基础路径、相对路径与 CDN 缓存排查。',tags:['部署','FAQ'],rating:4.1,updated:'2026-11-25',added:'2026-11-11',pages:5,readMin:6,pinyin:'bushu hou ziyuan 404 bs hy zy',body:['本地正常但部署后资源找不到，多数是基础路径与站点目录不一致。确认产物里的引用是相对路径，且部署目录与配置保持一致。','若路径正确仍返回旧内容，检查缓存刷新策略。带内容哈希的资源可以长期缓存，入口页面应使用较短的缓存时间。']}
+  ];
+
+  var state = {q:'',cat:'全部',sort:'updated',shown:0,list:[],current:null};
+  var grid = document.getElementById('grid');
+  var search = document.getElementById('search');
+  var sort = document.getElementById('sort');
+  var catList = document.getElementById('catList');
+  var sentinel = document.getElementById('sentinel');
+  var sentinelText = document.getElementById('sentinelText');
+  var moreBtn = document.getElementById('moreBtn');
+  var overlay = document.getElementById('overlay');
+  var toast = document.getElementById('toast');
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('backdrop');
+  var toastTimer = null;
+
+  function el(tag,cls,text){
+    var n = document.createElement(tag);
+    if(cls){ n.className = cls; }
+    if(text !== undefined && text !== null){ n.textContent = String(text); }
+    return n;
+  }
+  function norm(s){
+    return String(s || '').toLowerCase().replace(/[\s\-_·]/g,'');
+  }
+  function clearNode(node){
+    while(node.firstChild){ node.removeChild(node.firstChild); }
+  }
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer){ window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function(){ toast.classList.remove('show'); },2200);
+  }
+
+  /* categories */
+  var cats = ['全部'];
+  DOCS.forEach(function(d){ if(cats.indexOf(d.cat) < 0){ cats.push(d.cat); } });
+  function buildCats(){
+    clearNode(catList);
+    cats.forEach(function(c){
+      var count = c === '全部' ? DOCS.length : DOCS.filter(function(d){ return d.cat === c; }).length;
+      var b = el('button','cat-btn' + (c === state.cat ? ' active' : ''));
+      b.type = 'button';
+      b.appendChild(el('span','cat-name',c));
+      b.appendChild(el('span','cat-count',count));
+      b.addEventListener('click',function(){
+        state.cat = c;
+        buildCats();
+        apply();
+        closeDrawer();
+      });
+      catList.appendChild(b);
+    });
+  }
+
+  /* stats */
+  function buildStats(){
+    var pages = DOCS.reduce(function(sum,d){ return sum + d.pages; },0);
+    var latest = DOCS.map(function(d){ return d.updated; }).sort().reverse()[0];
+    document.getElementById('statDocs').textContent = DOCS.length;
+    document.getElementById('statCats').textContent = cats.length - 1;
+    document.getElementById('statPages').textContent = pages;
+    document.getElementById('statUpdated').textContent = latest.slice(5).replace('-','/');
+  }
+
+  /* cards */
+  function buildCard(d){
+    var card = el('article','doc-card');
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    var top = el('div','card-top');
+    top.appendChild(el('span','card-cat',d.cat));
+    top.appendChild(el('span','card-rate','★ ' + d.rating.toFixed(1)));
+    card.appendChild(top);
+    card.appendChild(el('h3','card-title',d.title));
+    card.appendChild(el('p','card-summary',d.summary));
+    var tags = el('div','card-tags');
+    d.tags.forEach(function(t){ tags.appendChild(el('span','tag',t)); });
+    card.appendChild(tags);
+    var foot = el('div','card-foot');
+    foot.appendChild(el('span','',d.updated + ' 更新'));
+    foot.appendChild(el('span','',d.readMin + ' 分钟 · ' + d.pages + ' 页'));
+    card.appendChild(foot);
+    card.addEventListener('click',function(){ openReader(d); });
+    card.addEventListener('keydown',function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openReader(d); }
+    });
+    return card;
+  }
+
+  function updateSentinel(){
+    var all = state.shown >= state.list.length;
+    moreBtn.style.display = all ? 'none' : '';
+    if(!state.list.length){
+      sentinelText.textContent = '没有可显示的文档';
+    } else if(all){
+      sentinelText.textContent = '已加载全部 ' + state.list.length + ' 篇文档';
+    } else {
+      sentinelText.textContent = '已显示 ' + state.shown + ' / ' + state.list.length + ' 篇';
+    }
+  }
+
+  function loadMore(){
+    if(state.shown >= state.list.length){ return; }
+    var end = Math.min(state.shown + 9, state.list.length);
+    var frag = document.createDocumentFragment();
+    for(var i = state.shown; i < end; i++){ frag.appendChild(buildCard(state.list[i])); }
+    grid.appendChild(frag);
+    state.shown = end;
+    updateSentinel();
+  }
+
+  function apply(){
+    var terms = String(state.q || '').toLowerCase().split(/\s+/).filter(function(t){ return t.length > 0; }).map(norm);
+    var arr = DOCS.filter(function(d){
+      if(state.cat !== '全部' && d.cat !== state.cat){ return false; }
+      if(!terms.length){ return true; }
+      var hay = norm(d.title + ' ' + d.summary + ' ' + d.tags.join(' ') + ' ' + d.cat + ' ' + d.pinyin);
+      return terms.every(function(t){ return hay.indexOf(t) >= 0; });
+    });
+    var mode = state.sort;
+    arr.sort(function(a,b){
+      if(mode === 'rating'){ return b.rating - a.rating; }
+      if(mode === 'added'){ return b.added.localeCompare(a.added); }
+      if(mode === 'pages'){ return b.pages - a.pages; }
+      if(mode === 'title'){ return a.title.localeCompare(b.title,'zh-CN'); }
+      if(mode === 'random'){ return Math.random() - 0.5; }
+      return b.updated.localeCompare(a.updated);
+    });
+    state.list = arr;
+    clearNode(grid);
+    if(!arr.length){
+      grid.appendChild(el('div','empty','没有匹配的文档，换个关键词或分类试试。'));
+    }
+    state.shown = 0;
+    loadMore();
+    document.getElementById('viewTitle').textContent = state.cat;
+    document.getElementById('resultCount').textContent = '共 ' + arr.length + ' 篇' + (terms.length ? ' · 关键词：' + state.q : '');
+    var chip = document.getElementById('filterChip');
+    chip.style.display = state.cat === '全部' ? 'none' : '';
+    document.getElementById('chipText').textContent = state.cat;
+  }
+
+  /* reader */
+  function openReader(d){
+    state.current = d;
+    document.getElementById('readerCat').textContent = d.cat;
+    document.getElementById('readerTitle').textContent = d.title;
+    document.getElementById('readerMeta').textContent = '评分 ' + d.rating.toFixed(1) + ' · 更新于 ' + d.updated + ' · 约 ' + d.readMin + ' 分钟 · ' + d.pages + ' 页';
+    var body = document.getElementById('readerBody');
+    clearNode(body);
+    d.body.forEach(function(p){ body.appendChild(el('p','reader-p',p)); });
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('closeBtn').focus();
+  }
+  function closeReader(){
+    overlay.classList.remove('show');
+    document.body.style.overflow = '';
+    state.current = null;
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  function copyLink(){
+    if(!state.current){ return; }
+    var url = location.href.split('#')[0] + '#doc-' + state.current.id;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); })['catch'](function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+
+  /* drawer */
+  function closeDrawer(){
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+  }
+
+  /* events */
+  search.addEventListener('input',function(){ state.q = search.value; apply(); });
+  sort.addEventListener('change',function(){ state.sort = sort.value; apply(); });
+  moreBtn.addEventListener('click',loadMore);
+  document.getElementById('clearChip').addEventListener('click',function(){ state.cat = '全部'; buildCats(); apply(); });
+  document.getElementById('closeBtn').addEventListener('click',closeReader);
+  document.getElementById('copyBtn').addEventListener('click',copyLink);
+  overlay.addEventListener('click',function(e){ if(e.target === overlay){ closeReader(); } });
+  document.getElementById('menuBtn').addEventListener('click',function(){
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('show',sidebar.classList.contains('open'));
+  });
+  backdrop.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){
+    if(e.key === 'Escape'){ closeReader(); closeDrawer(); }
+    if(e.key === '/' && document.activeElement !== search && !overlay.classList.contains('show')){
+      e.preventDefault(); search.focus(); search.select();
+    }
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting && state.shown < state.list.length){ loadMore(); }
+    },{rootMargin:'120px'});
+    io.observe(sentinel);
+  }
+
+  buildCats();
+  buildStats();
+  apply();
+  var hash = String(location.hash || '');
+  if(hash.indexOf('#doc-') === 0){
+    var wanted = hash.slice(5);
+    var found = DOCS.filter(function(d){ return d.id === wanted; })[0];
+    if(found){ openReader(found); }
+  }
+})();
+</script>
+</body>
+</html>
